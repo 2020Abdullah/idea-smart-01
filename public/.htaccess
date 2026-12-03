@@ -1,0 +1,19 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # ✅ لو الملف موجود داخل public_html (زي index.php, css, js)
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # ✅ لو الملف مش موجود هنا، دور في ../elfateh/public (زي uploads, images, css, js)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond ../elfateh/public/%{REQUEST_URI} -f
+    RewriteRule ^(.*)$ ../elfateh/public/$1 [L]
+
+    # ✅ لو مش ملف ولا مجلد، يبقى Laravel route → index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
